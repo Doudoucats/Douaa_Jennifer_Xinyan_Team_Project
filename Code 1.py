@@ -1,3 +1,4 @@
+#@ author = Douaa Ghouraf
 import seaborn as sns
 import matplotlib.pyplot as plt
 import numpy as np
@@ -20,6 +21,7 @@ def load_samples(filename):
         return []
 
     return samples
+
 '''function that determine of value in between min and max of two values'''
 def is_between(num, low, high):
     return low <= num <= high
