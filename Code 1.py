@@ -57,7 +57,7 @@ def model_data(cleaned_sample):
         try:
             age_int = row[0]
             bp_val = row[1]
-            calculated = 54
+
 
         except ValueError:
             continue
