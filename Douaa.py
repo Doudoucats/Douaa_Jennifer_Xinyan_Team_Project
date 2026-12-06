@@ -13,7 +13,7 @@ from sklearn.preprocessing import PolynomialFeatures
 def load_samples(filename):
     samples = []
     try:
-        with open(filename) as csvfile:
+        with open(filename, encoding="utf-8") as csvfile:
             csvreader = csv.reader(csvfile, delimiter=';') #read the file and precise that the data is seperated by ";"
             header= next(csvreader,None)
             if header is None:
@@ -64,22 +64,36 @@ def cleaned_data (samples):
     return cleaned_samples
 
 
-
 def main():
 
-    #reading of the data from the csv file
-    samples = load_samples("data/cardio_train.csv")
-    #cleaning of the data only take valid values
-    cleaned_samples = cleaned_data(samples)
-    if len(cleaned_samples) < 2:
-        print("Not enough samples, you need at least 2 samples")
-        print("Exiting...")
-        return
+   #call the function that read the data
+   samples = load_samples("cardio_train.csv")
+   #call the function that cleans the sample in the data set
+   cleaned = cleaned_data(samples)
+   #make sure there is enough samples
+   if len(cleaned) < 2:
+       print("Not enough samples, you need at least 2 samples")
+       print("Exiting...")
+       return
+    #print the existing data set number of rows vs the rows used after data cleaning
+   print("Raw rows:", len(samples), "| Cleaned rows:", len(cleaned))
 
-    #Call the linear and polynomial regression
-    #call linear regression and polynomial regression with the cleaned_sample value as parameter'''
-    #call the plot function here'''
+   # Call the linear and polynomial regression
+   x, y, lin_model, lin_r2, poly_model, poly, poly_r2, lin_rmse, poly_rmse = model_data(cleaned)
 
-if __name__ == "__main__":
-                main()
+    #Print the R2 values and RMSE
+   print("Linear model: SBP =", round(lin_model.coef_[0], 3), "* age +", round(lin_model.intercept_, 2))
+   print("Linear R2:", round(lin_r2, 4), "| RMSE:", round(lin_rmse, 2))
+   print("Polynomial R2:", round(poly_r2, 4), "| RMSE:", round(poly_rmse, 2))
+
+    #call the visualize plot
+   plot_data(x, y, lin_model, poly_model, poly)
+   #Call the save results plot
+   save_results(x, y, lin_model, poly_model, poly, lin_r2, poly_r2, lin_rmse, poly_rmse)
+
+
+
+
+main()
+
 
