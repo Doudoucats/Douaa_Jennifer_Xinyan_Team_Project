@@ -3,8 +3,7 @@
 import seaborn as sns
 import matplotlib.pyplot as plt
 import numpy as np
-#to import the csv file
-import csv
+import csv #used to read the data from the csv file
 #to do the linear regression and polynomial regression
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error, r2_score
