@@ -189,13 +189,13 @@ def save_results(x, y, lin_model, poly_model, poly, lin_r2, poly_r2,
         for i in range(len(x)):
             file.write(f"{x[i][0]:.2f},{y[i]:.0f},{y_lin[i]:.2f},{y_poly[i]:.2f}\n")
 
-    print(f"Results saved in {filename}")
+    print(f"The results are saved in {filename}")
 
 
 def main():
 
    #call the function that read the data
-   samples = load_samples("cardio_train.csv")
+   samples = load_samples("data/cardio_train.csv") #use the data folder to get the csv file's data
    #call the function that cleans the sample in the data set
    cleaned = cleaned_data(samples)
    #make sure there is enough samples
@@ -204,7 +204,7 @@ def main():
        print("Exiting...")
        return
     #print the existing data set number of rows vs the rows used after data cleaning
-   print("Raw rows:", len(samples), "| Cleaned rows:", len(cleaned))
+   print("Raw data rows:", len(samples), "| Cleaned data rows:", len(cleaned))
 
    # Call the linear and polynomial regression
    x, y, lin_model, lin_r2, poly_model, poly, poly_r2, lin_rmse, poly_rmse = model_data(cleaned)
